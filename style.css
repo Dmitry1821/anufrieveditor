@@ -97,3 +97,9 @@ h1{font-size:8.8vw}.hero p{font-size:4vw;margin:17px 0 23px}
 #player video{max-height:calc(95dvh - 150px);object-fit:contain}
 #player{max-height:95dvh}
 @media(max-width:800px){#works{gap:36px}.film{font-size:17px}#playlist button{font-size:13px;margin-top:5px;padding:8px 10px}#playlist{padding-top:8px}#player video{max-height:calc(95dvh - 190px)}}
+
+header{width:max-content;margin:0 auto;padding:21px 36px}
+#about ul{list-style:none;padding:0;max-width:780px;margin:18px 0 30px;color:#d5cfcd;font-size:clamp(17px,1.4vw,21px);line-height:1.48}
+#about li{position:relative;padding-left:22px;margin:12px 0}
+#about li:before{content:"";position:absolute;left:2px;top:.56em;width:8px;height:8px;background:#ff821c;transform:rotate(45deg)}
+@media(max-width:800px){header{margin:0 0 0 auto;padding:0}#toggle{width:44px;height:44px;border-radius:50%}nav.open{width:190px}.hero{padding-top:26px}}

@@ -31,12 +31,11 @@ ${items.map(k=>`<button class="film" data-play="${k}"><img src="film${k}.webp" a
 const menu=open=>{$('nav').classList.toggle('open',open);$('#toggle').setAttribute('aria-expanded',open);$('#toggle').textContent=open?'×':'☰'};
 const player=$('#player'), video=$('video'), order=$('#order');
 function playFilm(id){
- const demo=id==='showreel';
  const group=groups.find(g=>g[2].includes(+id));
- $('#player strong').textContent=demo?'Шоурил · Демо':films[id][0];
- $('#playlist').innerHTML=demo?'':group[2].map(k=>`<button data-play="${k}" aria-pressed="${k===+id}">${films[k][0]} · ${films[k][1]}</button>`).join('');
- video.poster=demo?'hero.webp':'film'+id+'.webp';
- video.src=demo?'showreel.mp4':'film'+id+'.mp4';
+ $('#player strong').textContent=films[id][0];
+ $('#playlist').innerHTML=group[2].map(k=>`<button data-play="${k}" aria-pressed="${k===+id}">${films[k][0]} · ${films[k][1]}</button>`).join('');
+ video.poster='film'+id+'.webp';
+ video.src='film'+id+'.mp4';
  if(!player.open)player.showModal();
  video.play().catch(()=>{});
 }
