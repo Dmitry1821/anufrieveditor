@@ -86,3 +86,14 @@ h1{font-size:8.8vw}.hero p{font-size:4vw;margin:17px 0 23px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 
+.collection{min-width:0}
+.film{display:flex;align-items:center;gap:14px;width:100%;padding:13px 5px;border-bottom:1px solid #fff2;text-align:left;font-size:clamp(15px,1.2vw,18px)}
+.film img{width:25%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#211a19}
+.film:hover,.film:focus-visible{color:#ff902f}
+.film small{margin:0 0 0 auto;font-variant-numeric:tabular-nums}
+#playlist{display:flex;gap:7px;flex-wrap:wrap}
+#playlist button{border:1px solid #ffffff33;border-radius:22px;padding:9px 14px;font-size:14px;margin-top:12px}
+#playlist button[aria-pressed=true]{color:#ff9438;border-color:#ff8428}
+#player video{max-height:calc(95dvh - 150px);object-fit:contain}
+#player{max-height:95dvh}
+@media(max-width:800px){#works{gap:36px}.film{font-size:17px}#playlist button{font-size:13px;margin-top:5px;padding:8px 10px}#playlist{padding-top:8px}#player video{max-height:calc(95dvh - 190px)}}
