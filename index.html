@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e10">
+<title>anufrieveditor — Видеомонтаж</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<main id="top">
+<header>
+ <a class="brand" href="#top">anufriev<b>editor</b></a>
+ <nav id="nav"><a href="#works">Портфолио</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><button data-order>Контакты</button></nav>
+ <button class="hot" data-order>Заказать <span>↗</span></button>
+ <button id="toggle" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+</header>
+<section class="hero">
+ <h1>Профессиональный<br><b>видеомонтаж</b><i></i></h1>
+ <p>Создаю динамичные и вовлекающие видео<br> для социальных сетей и YouTube.</p>
+ <div class="actions"><a class="hot" href="#works">Смотреть работы <span>→</span></a>
+ <button class="reel" data-play="showreel"><em></em><span>Шоурил<small>0:18</small></span></button></div>
+</section>
+<section id="works" aria-label="Портфолио"></section>
+<section id="services"><h2>Услуги</h2>
+<article><h3>Короткие ролики</h3><p>Выбираю сильное начало, убираю паузы, добавляю субтитры и подгоняю склейки под музыку.</p></article>
+<article><h3>Видео для YouTube</h3><p>Собираю сюжет из исходников, выравниваю звук и подбираю перебивки для интервью, обзоров и влогов.</p></article>
+<article><h3>Моушн-дизайн</h3><p>Анимирую названия, схемы и логотипы. Готовлю заставки и переходы в стиле канала.</p></article>
+</section>
+<section id="about"><h2>Обо мне</h2><p>Я видеомонтажёр. Начинаю с вопроса, что зритель должен запомнить. Затем собираю черновик, согласую с вами ритм и только после этого добавляю графику, цвет и звук.</p>
+<button class="hot" data-order>Обсудить проект <span>↗</span></button></section>
+<footer>anufriev<b>editor</b> <a href="#top">Наверх ↑</a></footer>
+</main>
+<dialog id="player" aria-label="Видеоплеер"><button class="close" aria-label="Закрыть">×</button><strong></strong><video controls playsinline></video></dialog>
+<dialog id="order" aria-label="Заказать монтаж"><button class="close" aria-label="Закрыть">×</button><h2>Обсудить проект</h2>
+<form><label>Формат<select><option>Reels / Shorts</option><option>YouTube</option><option>Motion Graphics</option><option>Другое</option></select></label>
+<label>О проекте<textarea required maxlength="2500" rows="4" placeholder="Что нужно смонтировать? Укажите хронометраж и сроки."></textarea></label>
+<p id="note" aria-live="polite">Скопируйте описание проекта для отправки монтажёру. Прямой контакт пока не указан.</p>
+<button class="hot">Скопировать описание</button></form></dialog>
+<script src="app.js"></script>
+</body></html>
+
