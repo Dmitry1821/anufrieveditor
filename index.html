@@ -1,52 +1,46 @@
 <!doctype html>
 <html lang="ru">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>Видеомонтаж — портфолио</title>
-<meta name="description" content="Монтаж для Reels, TikTok, Shorts и YouTube. Смотрите интервью, видео о путешествиях и короткие истории.">
-<link rel="icon" href="mark.svg">
-<link rel="preload" href="Manrope.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
-<script defer src="app.js?v=11"></script>
-</head>
-<body id="top">
-<header><nav aria-label="Основное меню"><a href="#works">Портфолио</a><a href="#services">Услуги</a><a href="#about">Обо мне</a><a href="#faq">Вопросы</a></nav></header>
-<main>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e10">
+<title>anufrieveditor — Видеомонтаж</title>
+<link rel="stylesheet" href="style.css?v=8">
+<body>
+<main id="top">
+<header>
+ <nav id="nav"><a href="#works">Портфолио</a><a href="#services">Услуги</a><a href="#about">Обо мне</a></nav>
+ <button id="toggle" aria-label="Меню" aria-expanded="false" aria-controls="nav">☰</button>
+</header>
 <section class="hero">
-<div class="copy">
-<div class="eyebrow"><span class="wave" aria-hidden="true"></span> Reels · TikTok · YouTube</div>
-<h1>Видеомонтаж<br><span>с характером</span></h1>
-<p>Собираю из ваших кадров истории, которые хочется досмотреть до конца.</p>
-<a class="hot" href="#works">Смотреть работы <span aria-hidden="true">↘</span></a>
-</div>
-<button class="visual" data-id="1" aria-label="Смотреть видео Fort Point, 7 минут 41 секунда"><img src="cover.webp" fetchpriority="high" alt=""><span>▶ &nbsp; Fort Point &nbsp; · &nbsp; 07:41</span></button>
+ <h1>Профессиональный<br><b>видеомонтаж</b><i></i></h1>
+ <p>Создаю динамичные и вовлекающие видео<br> для социальных сетей и YouTube.</p>
+ <div class="actions"><a class="hot" href="#works">Смотреть работы <span>→</span></a>
+ </div>
 </section>
-<section id="works"><div class="bar"><h2>Портфолио<sup>07</sup></h2>
-<div class="filters" role="group" aria-label="Формат работ"><button data-filter="all" aria-pressed="true">Все</button><button data-filter="reels" aria-pressed="false">Reels / Shorts</button><button data-filter="long" aria-pressed="false">Длинные</button><button data-filter="short" aria-pressed="false">Короткие</button></div></div>
-<div class="grid"></div><noscript>Для выбора видео включите JavaScript.</noscript>
+<section id="works" aria-label="Портфолио"></section>
+<section id="services"><h2>Услуги</h2>
+<article><h3>Короткие ролики</h3><p>Выбираю сильное начало, убираю паузы, добавляю субтитры и подгоняю склейки под музыку.</p></article>
+<article><h3>Видео для YouTube</h3><p>Собираю сюжет из исходников, выравниваю звук и подбираю перебивки для интервью, обзоров и влогов.</p></article>
+<article><h3>Моушн-дизайн</h3><p>Анимирую названия, схемы и логотипы. Готовлю заставки и переходы в стиле канала.</p></article>
 </section>
-<section id="services" class="split"><h2>Услуги</h2>
-<div class="rows">
-<article><h3>Reels, TikTok и Shorts</h3><p>Выбираю момент для первых секунд, убираю паузы и подгоняю склейки под музыку. Добавляю субтитры с учётом интерфейса площадки.</p><a href="#works" data-pick="reels">Вертикальные работы ↗</a></article>
-<article><h3>Видео для YouTube</h3><p>Собираю из исходников историю, выстраиваю главы, выравниваю громкость речи и подбираю перебивки для интервью, обзоров и влогов.</p><a href="#works" data-pick="long">Длинные ролики ↗</a></article>
-<article><h3>Короткие видео и графика</h3><p>Выделяю ключевые реплики, анимирую текст, добавляю звуковые акценты и переходы в стиле канала.</p><a href="#works" data-pick="short">Короткие ролики ↗</a></article>
-</div></section>
-<section id="about"><div class="bio"><h2>Обо мне</h2>
+<section id="about"><h2>Обо мне</h2>
 <p>Я специализируюсь на создании динамичных и стильных роликов для Reels, TikTok, YouTube Shorts и YouTube.</p>
 <h3>Почему стоит выбрать меня</h3>
-<ul><li>Создаю цепляющий монтаж, который удерживает внимание зрителя.</li><li>Работаю с субтитрами, анимациями, графикой и звуковыми эффектами.</li><li>Учитываю ваши пожелания, референсы и соблюдаю дедлайны.</li></ul></div></section>
-<section class="split" id="faq"><h2>Вопросы</h2><div>
-<details><summary>Что подготовить для монтажа?</summary><p>Соберите исходники, логотип и музыку, если она уже выбрана. Укажите площадку, желаемую длительность и срок. Если есть примеры, отметьте, что именно нравится в каждом.</p></details>
-<details><summary>Как проходит работа?</summary><p>Сначала обсуждаем задачу и выбираем стиль. Затем я собираю черновой монтаж. После согласования структуры дорабатываю звук, цвет, титры и графику.</p></details>
-<details><summary>Можно ли сделать несколько форматов?</summary><p>Да. Для вертикальной версии заново выбираю границы кадра и размещение текста, чтобы лица и важные детали оставались в кадре.</p></details>
-<details><summary>Как удобнее передать правки?</summary><p>Соберите замечания одним списком с таймкодами. Например, «на 00:18 сократить паузу» или «на 01:12 сделать музыку тише».</p></details>
-</div></section>
+<ul>
+<li>Создаю цепляющий монтаж, который удерживает внимание зрителя.</li>
+<li>Работаю с субтитрами, анимациями, графикой и звуковыми эффектами.</li>
+<li>Учитываю ваши пожелания, референсы и соблюдаю дедлайны.</li>
+</ul>
+</section>
+<footer><a href="#top">Наверх ↑</a></footer>
 </main>
-<footer><a href="#works">К работам</a><a href="#top">Наверх ↑</a></footer>
-<dialog aria-labelledby="title"><div class="playerhead"><h3 id="title"></h3><button id="close" aria-label="Закрыть видео">×</button></div>
-<video playsinline controls preload="none"></video><div class="controls"><button id="prev" aria-label="Предыдущее видео">←</button><span aria-live="polite" id="counter"></span><button id="next" aria-label="Следующее видео">→</button></div>
-<p id="error" hidden>Не удалось загрузить видео. <a>Открыть файл напрямую ↗</a></p>
-</dialog>
+<dialog id="player" aria-label="Видеоплеер"><button class="close" aria-label="Закрыть">×</button><strong></strong><video controls playsinline></video><div id="playlist"></div></dialog>
+<dialog id="order" aria-label="Заказать монтаж"><button class="close" aria-label="Закрыть">×</button><h2>Обсудить проект</h2>
+<form><label>Формат<select><option>Reels / Shorts</option><option>YouTube</option><option>Motion Graphics</option><option>Другое</option></select></label>
+<label>О проекте<textarea required maxlength="2500" rows="4" placeholder="Что нужно смонтировать? Укажите хронометраж и сроки."></textarea></label>
+<p id="note" aria-live="polite">Скопируйте описание проекта для отправки монтажёру. Прямой контакт пока не указан.</p>
+<button class="hot">Скопировать описание</button></form></dialog>
+<script src="app.js?v=8"></script>
 </body></html>
+
+

@@ -1,61 +1,79 @@
-const $=s=>document.querySelector(s);
-const films=[
- [3,'Уличное интервью','0:48','reels'],
- [4,'Frambini','0:44','reels'],
- [5,'Идеи для Reels','0:24','reels'],
- [1,'Fort Point','7:41','long'],
- [6,'2027','2:18','long'],
- [0,'Страшное видео 12','1:17','short'],
- [2,'Миша Литвин','0:50','short']
+const email = ''; // Адрес для заявок
+const $ = s => document.querySelector(s);
+const clips = [
+ ['reels','Reels / Shorts','Короткие ролики с ритмом, субтитрами и акцентами, которые удерживают внимание.','M4 8h16v12H4z M4 8L3 4l16-3 1 4z M8 4l3 3m3-4 3 3 M10 12l4 2-4 2z'],
+ ['youtube','YouTube','Длинные видео с выстроенным сюжетом и динамичным монтажом.','M2 8Q2 5 5 5H19Q22 5 22 8V16Q22 19 19 19H5Q2 19 2 16Z M10 9l5 3-5 3z'],
+ ['motion','Motion Graphics','Анимация, графика и визуальные эффекты, усиливающие смысл.','M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5']
 ];
-const labels={reels:'Reels / Shorts',long:'Длинное видео',short:'Короткое видео'};
-const grid=$('.grid'),dialog=$('dialog'),video=$('video');
-let list=films,pos=0;
-function filter(type){
- list=films.filter(f=>type==='all'||f[3]===type);
- document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===type));
- $('sup').textContent=String(list.length).padStart(2,'0');
- grid.innerHTML=list.map(([id,title,time,kind])=>`
- <button class="film ${kind}" data-id="${id}" aria-label="Смотреть ${title}, ${time}">
- <img alt="" src="poster${id}.webp"><span class="duration">${time}</span>
- <span class="caption"><small>${labels[kind]}</small><strong>${title}</strong></span><i aria-hidden="true"></i></button>`).join('');
-}
-filter('all');
-function play(index){
- pos=(index+list.length)%list.length;
- const [id,title,time]=list[pos];
- $('#error').hidden=true;
- $('#title').textContent=title;
- $('#counter').textContent=(pos+1)+' / '+list.length+'   ·   '+time;
- video.poster='poster'+id+'.webp';
+const films=[
+ ['Страшное видео 12','1:17'],
+ ['Fort Point','7:41'],
+ ['Миша Литвин','0:50'],
+ ['Уличное интервью','0:48'],
+ ['Frambini','0:44'],
+ ['Идеи для Reels','0:24'],
+ ['2027','2:18']
+];
+const groups=[
+ ['Reels / Shorts','3 видео · 9:16',[3,4,5]],
+ ['Длинные ролики','2 видео · 16:9',[1,6]],
+ ['Короткие ролики','2 видео · 16:9',[0,2]]
+];
+$('#works').innerHTML=groups.map(([name,desc,items],i)=>{
+const [id,,,path]=clips[i];
+return `<div class="collection">
+<button class="card" data-play="${items[0]}" aria-label="Смотреть ${name} с первого видео">
+<img src="./${id}.webp" alt="">
+<span class="tag"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</span>
+<em></em><span class="caption"><strong>${name}</strong>${desc}</span><span class="arrow">→</span></button>
+${items.map(k=>`<button class="film" data-play="${k}"><img src="film${k}.webp" alt=""><span>${films[k][0]}</span><small>${films[k][1]}</small></button>`).join('')}
+</div>`}).join('');
+const menu=open=>{$('nav').classList.toggle('open',open);$('#toggle').setAttribute('aria-expanded',open);$('#toggle').textContent=open?'×':'☰'};
+const player=$('#player'), video=$('video'), order=$('#order');
+function playFilm(id){
+ const group=groups.find(g=>g[2].includes(+id));
+ $('#player strong').textContent=films[id][0];
+ $('#playlist').innerHTML=group[2].map(k=>`<button data-play="${k}" aria-pressed="${k===+id}">${films[k][0]} · ${films[k][1]}</button>`).join('');
+ video.poster='film'+id+'.webp';
  video.src='film'+id+'.mp4';
- if(!dialog.open)dialog.showModal();
+ if(!player.open)player.showModal();
  video.play().catch(()=>{});
 }
-video.onerror=()=>{if(dialog.open&&video.hasAttribute('src')){$('#error a').href=video.src;$('#error').hidden=false}};
 document.addEventListener('click',e=>{
- const b=e.target.closest('button,a');
- if(!b)return;
- if(b.dataset.filter)filter(b.dataset.filter);
- if(b.dataset.pick)filter(b.dataset.pick);
- if(b.matches('.hot,footer a[href="#works"]'))filter('all');
- if(b.dataset.id){
-  if(b.matches('.visual'))list=films;
-  play(list.findIndex(f=>f[0]===Number(b.dataset.id)));
+ const el=e.target.closest('button,a');
+ if(el===$('#toggle'))return menu(!$('nav').classList.contains('open'));
+ menu(false);
+ if(el?.matches('[data-order]'))order.showModal();
+ if(el?.dataset.play)playFilm(el.dataset.play);
+ if(el?.matches('.close'))el.closest('dialog').close();
+ if(e.target.matches('dialog')&&e.target===document.elementFromPoint(e.clientX,e.clientY)){
+   const r=e.target.getBoundingClientRect();
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
  }
 });
-$('#close').onclick=()=>dialog.close();
-$('#prev').onclick=()=>play(pos-1);
-$('#next').onclick=()=>play(pos+1);
-dialog.onclick=e=>{
- const r=dialog.getBoundingClientRect();
- if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+player.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
+if(email){$('#note').textContent=email;$('form button').textContent='Открыть в почте'}
+$('form').onsubmit=async e=>{
+ e.preventDefault();
+ const info=$('textarea').value.trim();
+ if(!info){$('textarea').focus();return}
+ const msg='Монтаж — '+$('select').value+'\n'+info;
+ if(email){location.href='mailto:'+email+'?subject='+encodeURIComponent('Заказ на монтаж')+'&body='+encodeURIComponent(msg);return}
+ try{await navigator.clipboard.writeText(msg);$('#note').textContent='Скопировано. Вставьте описание в переписку с монтажёром.'}
+ catch{
+   let box=$('#manual');
+   if(!box){
+     box=document.createElement('textarea');
+     box.id='manual';
+     box.readOnly=true;
+     box.setAttribute('aria-label','Описание для копирования');
+     $('#note').after(box);
+   }
+   box.value=msg;
+   box.select();
+   $('#note').textContent='Скопируйте выделенный текст вручную.';
+ }
 };
-dialog.onclose=()=>{video.pause();video.removeAttribute('src');video.load();list=films.filter(f=>$('.filters [aria-pressed=true]').dataset.filter==='all'||f[3]===$('.filters [aria-pressed=true]').dataset.filter)};
-const links=[...document.querySelectorAll('nav a')];
-function updateNav(){
- const active=scrollY+innerHeight>=document.documentElement.scrollHeight-3?links.at(-1):links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.36).pop()||links[0];
- for(const a of links)if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
-}
-window.addEventListener('scroll',updateNav,{passive:true});updateNav();
+
 
