@@ -103,3 +103,4 @@ header{width:max-content;margin:0 auto;padding:21px 36px}
 #about li{position:relative;padding-left:22px;margin:12px 0}
 #about li:before{content:"";position:absolute;left:2px;top:.56em;width:8px;height:8px;background:#ff821c;transform:rotate(45deg)}
 @media(max-width:800px){header{margin:0 0 0 auto;padding:0}#toggle{width:44px;height:44px;border-radius:50%}nav.open{width:190px}.hero{padding-top:26px}}
+.film span,#playlist button,#player strong{overflow-wrap:anywhere}.card:disabled{cursor:default;opacity:.65}.collection{min-width:0}

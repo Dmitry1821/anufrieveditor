@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{margin:0 auto;color:#f5f3f1;background:radial-gradient(ellipse at 12% 0,#301a10,transparent 410px),#0d0d0f;color-scheme:dark;font:16px/1.52 system-ui,sans-serif;max-width:1050px;padding:0 4% 80px}
+header,.heading,.bar,.row,.buttons,.poster{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{padding:24px 0;border-bottom:1px solid #ffffff1f}i{font-style:normal;color:#ff852a;margin-right:7px}a{color:#ffa664;text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.055em;margin:28px 0}h2{margin:0;letter-spacing:-.035em}
+button,select,input,.buttons a{font:inherit;font-size:14px;padding:11px 15px;border:1px solid #ffffff25;border-radius:12px;background:#222124;color:white;cursor:pointer}
+button:hover:not(:disabled),.buttons a:hover{border-color:#ff8027;text-decoration:none}
+button:disabled{opacity:.44;cursor:default}.primary{background:#ff862e;color:#170c03;font-weight:750}
+#status,#hint,small,details{color:#c7c3bf;font-size:14px}#status{margin:0 0 18px;color:#ffad70;overflow-wrap:anywhere}
+details,dialog{background:#161618;border:1px solid #ffffff1f;padding:20px;border-radius:20px}
+summary{cursor:pointer;color:#fff;font-size:16px}li{margin:10px 0}code{overflow-wrap:anywhere;user-select:all}ol{padding-left:22px}
+.bar{margin:30px 0 12px}.row{padding:16px 0;border-top:1px solid #ffffff1e}
+.row img,.poster img{width:115px;aspect-ratio:16/10;object-fit:cover;border-radius:11px;background:#262529}
+.info{flex:1;overflow-wrap:anywhere}.info small{display:block}.buttons{gap:6px;flex-wrap:wrap;justify-content:flex-start}.buttons>*{padding:8px 12px}
+dialog{width:min(540px,95%);max-height:94dvh;color:white}dialog::backdrop{background:#000c}form{display:grid;gap:14px}
+label{display:grid;gap:5px;font-size:14px;color:#d7d5d4;min-width:0}input,select{min-width:0;max-width:100%}
+video{width:100%;max-height:200px;background:#070707;border-radius:10px}.poster>div{min-width:0}.poster label{margin-top:8px}#hint{margin:0}
+[hidden]{display:none!important}#cancel{font-size:23px;line-height:1}#save{padding:14px}
+@media(max-width:800px){.row,.bar,.heading{flex-wrap:wrap}.buttons{width:100%}.row img{width:86px}.heading{margin-bottom:15px}.buttons>*{font-size:13px;padding:9px}.poster{flex-wrap:wrap}}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "film3",
+      "title": "Уличное интервью",
+      "duration": "0:48",
+      "category": 0,
+      "poster": "film3.webp"
+    },
+    {
+      "id": "film4",
+      "title": "Frambini",
+      "duration": "0:44",
+      "category": 0,
+      "poster": "film4.webp"
+    },
+    {
+      "id": "film5",
+      "title": "Идеи для Reels",
+      "duration": "0:24",
+      "category": 0,
+      "poster": "film5.webp"
+    },
+    {
+      "id": "film7",
+      "title": "Без воды",
+      "duration": "10:42",
+      "category": 1,
+      "poster": "film7.webp"
+    },
+    {
+      "id": "film1",
+      "title": "Fort Point",
+      "duration": "7:41",
+      "category": 1,
+      "poster": "film1.webp"
+    },
+    {
+      "id": "film6",
+      "title": "2027",
+      "duration": "2:18",
+      "category": 1,
+      "poster": "film6.webp"
+    },
+    {
+      "id": "film0",
+      "title": "Страшное видео 12",
+      "duration": "1:17",
+      "category": 2,
+      "poster": "film0.webp"
+    },
+    {
+      "id": "film2",
+      "title": "Миша Литвин",
+      "duration": "0:50",
+      "category": 2,
+      "poster": "film2.webp"
+    }
+  ]
+}

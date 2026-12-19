@@ -5,38 +5,44 @@ const clips = [
  ['youtube','YouTube','Длинные видео с выстроенным сюжетом и динамичным монтажом.','M2 8Q2 5 5 5H19Q22 5 22 8V16Q22 19 19 19H5Q2 19 2 16Z M10 9l5 3-5 3z'],
  ['motion','Motion Graphics','Анимация, графика и визуальные эффекты, усиливающие смысл.','M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5']
 ];
-const films=[
- ['Страшное видео 12','1:17'],
- ['Fort Point','7:41'],
- ['Миша Литвин','0:50'],
- ['Уличное интервью','0:48'],
- ['Frambini','0:44'],
- ['Идеи для Reels','0:24'],
- ['2027','2:18'],
- ['Без воды','10:42']
-];
-const groups=[
- ['Reels / Shorts','3 видео · 9:16',[3,4,5]],
- ['Длинные ролики','3 видео · 16:9',[7,1,6]],
- ['Короткие ролики','2 видео · 16:9',[0,2]]
-];
-$('#works').innerHTML=groups.map(([name,desc,items],i)=>{
-const [id,,,path]=clips[i];
-return `<div class="collection">
-<button class="card" data-play="${items[0]}" aria-label="Смотреть ${name} с первого видео">
-<img src="./${id}.webp" alt="">
-<span class="tag"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</span>
-<em></em><span class="caption"><strong>${name}</strong>${desc}</span><span class="arrow">→</span></button>
-${items.map(k=>`<button class="film" data-play="${k}"><img src="film${k}.webp" alt=""><span>${films[k][0]}</span><small>${films[k][1]}</small></button>`).join('')}
-</div>`}).join('');
+let films=[],groups=[];
+const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+async function loadPortfolio(){
+ const response=await fetch('./catalog.json',{cache:'no-cache'});
+ if(!response.ok)throw Error('catalog');
+ const data=await response.json();
+ films=data.items.filter(f=>/^(film\d+|v[a-f0-9]{32})$/.test(f.id)&&/^[a-z0-9]+\.webp$/.test(f.poster)&&/^\d+:\d\d$/.test(f.duration)&&typeof f.title==='string');
+ groups=['Reels / Shorts','Длинные ролики','Короткие ролики'].map((name,i)=>{
+ const items=films.flatMap((f,k)=>f.category===i?[k]:[]);
+ return [name,items.length+' видео · '+(i?'16:9':'9:16'),items];
+ });
+ $('#works').innerHTML=groups.map(([name,desc,items],i)=>{
+ const [id,,,path]=clips[i];
+ return `<div class="collection">
+ <button class="card" ${items.length?'data-play="'+items[0]+'"':'disabled'} aria-label="${name} · ${desc}">
+ <img src="./${id}.webp" alt="">
+ <span class="tag"><svg viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</span>
+ ${items.length?'<em></em><span class="arrow">→</span>':''}<span class="caption"><strong>${name}</strong>${desc}</span></button>
+ ${items.map(k=>`<button class="film" data-play="${k}"><img src="${films[k].poster}" alt=""><span>${escapeText(films[k].title)}</span><small>${films[k].duration}</small></button>`).join('')}
+ </div>`}).join('');
+}
+function refresh(){
+ loadPortfolio().catch(()=>{
+ const retry=document.createElement('button');
+ retry.textContent='Не удалось загрузить работы. Повторить';
+ retry.onclick=refresh;
+ $('#works').replaceChildren(retry);
+ });
+}
+refresh();
 const menu=open=>{$('nav').classList.toggle('open',open);$('#toggle').setAttribute('aria-expanded',open);$('#toggle').textContent=open?'×':'☰'};
 const player=$('#player'), video=$('video'), order=$('#order');
 function playFilm(id){
  const group=groups.find(g=>g[2].includes(+id));
- $('#player strong').textContent=films[id][0];
- $('#playlist').innerHTML=group[2].map(k=>`<button data-play="${k}" aria-pressed="${k===+id}">${films[k][0]} · ${films[k][1]}</button>`).join('');
- video.poster='film'+id+'.webp';
- video.src='film'+id+'.mp4';
+ $('#player strong').textContent=films[id].title;
+ $('#playlist').innerHTML=group[2].map(k=>`<button data-play="${k}" aria-pressed="${k===+id}">${escapeText(films[k].title)} · ${films[k].duration}</button>`).join('');
+ video.poster=films[id].poster;
+ video.src=films[id].id+'.mp4';
  if(!player.open)player.showModal();
  video.play().catch(()=>{});
 }
