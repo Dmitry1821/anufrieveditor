@@ -12,6 +12,7 @@ async function loadPortfolio(){
  if(!response.ok)throw Error('catalog');
  const data=await response.json();
  films=data.items.filter(f=>/^(film\d+|v[a-f0-9]{32})$/.test(f.id)&&/^[a-z0-9]+\.webp$/.test(f.poster)&&/^\d+:\d\d$/.test(f.duration)&&typeof f.title==='string');
+ try{films.unshift(...await uploadedVideos())}catch(e){console.warn(e)}
  groups=['Reels / Shorts','Длинные ролики','Короткие ролики'].map((name,i)=>{
  const items=films.flatMap((f,k)=>f.category===i?[k]:[]);
  return [name,items.length+' видео · '+(i?'16:9':'9:16'),items];
@@ -42,7 +43,7 @@ function playFilm(id){
  $('#player strong').textContent=films[id].title;
  $('#playlist').innerHTML=group[2].map(k=>`<button data-play="${k}" aria-pressed="${k===+id}">${escapeText(films[k].title)} · ${films[k].duration}</button>`).join('');
  video.poster=films[id].poster;
- video.src=films[id].id+'.mp4';
+ video.src=films[id].src || films[id].id+'.mp4';
  if(!player.open)player.showModal();
  video.play().catch(()=>{});
 }

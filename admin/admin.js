@@ -82,7 +82,7 @@ $('connect').onclick=()=>run(async()=>{
  await read(root,'index.html');
  for(const x of next){await read(root,x.poster);await read(root,x.id+'.mp4')}
  folder=root;original=text;items=next;
- await render();$('guide').open=false;say(root.name+' · '+items.length+' видео. Изменения сохраняются на этом компьютере.');
+ await render();$('add').hidden=false;$('guide').open=false;say(root.name+' · '+items.length+' видео. Изменения сохраняются на этом компьютере.');
 });
 $('add').onclick=()=>run(()=>edit(null));
 async function edit(x){
@@ -166,3 +166,13 @@ run(async()=>{
 
 
 
+
+uploadedVideos('..').then(list=>{
+ if(!list.length)return;
+ const root=$('online');
+ const h=document.createElement('h2');h.textContent='Загружено через браузер';root.append(h);
+ for(const film of list){
+  const a=document.createElement('a');a.href='../'+film.src;a.download='';
+  a.textContent=names[film.category]+' · '+film.title+' ↓';root.append(a);
+ }
+}).catch(()=>{$('online').textContent='Список загрузок временно недоступен.'});

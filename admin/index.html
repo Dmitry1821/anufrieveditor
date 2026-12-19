@@ -3,20 +3,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Студия · Управление видео</title><link rel="stylesheet" href="admin.css"><script defer src="admin.js"></script></head>
+<title>Студия · Управление видео</title><link rel="stylesheet" href="admin.css?v=14"><script defer src="../uploads.js"></script><script defer src="admin.js?v=14"></script></head>
 <body>
 <header><strong><i>▶</i> Студия</strong><a href="../" target="_blank" rel="noopener">Открыть сайт ↗</a></header>
 <main>
-<div class="heading"><h1>Видеотека</h1><button id="connect">Выбрать папку сайта</button></div>
-<div id="status" role="status">Загрузка…</div>
-<details open id="guide"><summary>Как опубликовать ролик</summary>
+<h1>Загрузить видео</h1>
+<p>Выберите раздел. На GitHub нажмите <b>choose your files</b>, выберите ролик и подтвердите <b>Commit changes</b> в ветку main.</p>
+<nav id="quick"><a href="https://github.com/Dmitry1821/anufrieveditor/upload/main/uploads/reels">Reels / Shorts ↗</a><a href="https://github.com/Dmitry1821/anufrieveditor/upload/main/uploads/long">Длинные ролики ↗</a><a href="https://github.com/Dmitry1821/anufrieveditor/upload/main/uploads/short">Короткие ролики ↗</a></nav>
+<p>MP4 до 25 МиБ · H.264 + AAC. Название файла станет заголовком. Выберите уникальное имя без точки или подчёркивания в начале. Ролик будет публичным и появится через несколько минут.</p>
+<section id="online"></section>
+<details id="guide"><summary>Редактор на компьютере · до 99 МиБ</summary>
+<button id="connect">Выбрать папку сайта</button>
 <ol>
 <li>Один раз установите <a href="https://desktop.github.com/" target="_blank" rel="noopener">GitHub Desktop ↗</a> и войдите в свой GitHub. Соавтору нужно принять <a href="https://github.com/Dmitry1821/anufrieveditor/invitations" target="_blank" rel="noopener">приглашение</a>.</li>
 <li>В Desktop выберите File → Clone repository → URL. Вставьте <code>https://github.com/Dmitry1821/anufrieveditor.git</code>. Если папка уже есть, выберите ветку main, нажмите Fetch origin и затем Pull origin, если доступно.</li>
 <li>В Chrome или Edge на компьютере нажмите «Выбрать папку сайта». Укажите только папку anufrieveditor с файлом catalog.json и разрешите запись. Внесите правки и сохраните их.</li>
 <li>В Desktop проверьте список изменений. Выберите только catalog.json и нужные файлы видео и обложек. В Summary укажите описание, нажмите Commit to main → Push origin. Через несколько минут проверьте сайт.</li>
 </ol><p>Сайт и файлы публичны. Удаление из списка скрывает работу в портфолио, но исходный файл и история Git остаются доступны. Не загружайте конфиденциальные материалы.</p></details>
-<div class="bar"><select id="filter" aria-label="Показать категорию"><option value="">Все категории</option></select><button class="primary" id="add" disabled>＋ Добавить видео</button></div>
+<h2>Основной каталог</h2><div id="status" role="status">Загрузка…</div><div class="bar"><select id="filter" aria-label="Показать категорию"><option value="">Все категории</option></select><button class="primary" id="add" hidden disabled>＋ Добавить видео</button></div>
 <section id="library"></section>
 </main>
 <dialog id="editor"><form id="form"><div class="heading"><h2 id="caption">Новое видео</h2><button type="button" id="cancel" aria-label="Закрыть">×</button></div>
